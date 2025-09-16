@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MURENZI Charles • Portfolio</title>
+  <meta name="description" content="Portfolio of MURENZI Charles, Software Engineering student at AUCA University." />
+  <meta name="theme-color" content="#0ea5a4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%92%BB%3C/text%3E%3C/svg%3E">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--muted:#94a3b8;--accent:#0ea5a4;--text:#e6eef6;--glass:rgba(255,255,255,0.03)}
+    body.light {
+      --bg:#f9fafb;
+      --card:#ffffff;
+      --muted:#4b5563;
+      --accent:#0ea5a4;
+      --text:#1f2937;
+      --glass:rgba(0,0,0,0.05);
+      background:linear-gradient(180deg,#f9fafb 0%, #e5e7eb 60%);
+      color:var(--text);
+    }
+    *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:var(--text);background:linear-gradient(180deg,#071021 0%, #071827 60%);-webkit-font-smoothing:antialiased}
+    .container{max-width:1000px;margin:0 auto;padding:32px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#012; font-weight:700}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+    nav a:hover{color:var(--text)}
+    .theme-toggle{background:none;border:none;cursor:pointer;color:var(--muted);font-size:20px;margin-left:16px;transition:color 0.2s}
+    .theme-toggle:hover{color:var(--text)}
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:center;margin-bottom:36px}
+    .hero-left h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{background:linear-gradient(90deg,var(--accent),#06b6d4);border:none;padding:10px 16px;border-radius:10px;color:#012;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform 0.2s, background 0.2s}
+    .btn:hover{transform:scale(1.05)}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.06)}
+    body.light .btn.ghost{border:1px solid rgba(0,0,0,0.1)}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+    .profile-pic{width:100%;height:320px;border-radius:8px;object-fit:cover;background:linear-gradient(180deg,#1f2937,#111827);display:block}
+    section{margin-bottom:28px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .project{padding:14px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:0 0 8px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{padding:8px 10px;border-radius:999px;background:var(--glass);border:1px solid rgba(255,255,255,0.03);font-size:14px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+    footer{color:var(--muted);font-size:14px;text-align:center;padding:18px 0}
+    .icon-text{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--muted)}
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.profile-pic{height:220px}.container{padding:20px}}
+    a.external{color:inherit;text-decoration:underline}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo"><i class="fas fa-user-circle"></i></div>
+        <div>
+          <div style="font-weight:900">Charles MURENZI </div>
+          <div style="font-size:15px;color:var(--muted)">Software Engineering Student</div>
+        </div>
+      </div>
+      <nav aria-label="Primary">
+        <a href="#projects"><i class="fas fa-folder-open"></i> Projects</a>
+        <a href="#about"><i class="fas fa-user"></i> About</a>
+        <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+        <a href="#skills"><i class="fas fa-envelope"></i> Skills</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme"><i class="fas fa-moon"></i></button>
+      </nav>
+    </header>
+    <main>
+
+     <section class="hero" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; padding:60px 20px; max-width:1200px; margin:0 auto; gap:40px; background:var(--hero-bg);">
+  
+  <!-- Left Hero Text -->
+  <div class="hero-left" style="flex:1; min-width:280px; max-width:600px; font-size:1rem; padding:20px;">
+    <h1 style="font-size:4rem; margin:0; line-height:1.1; color:var(--text-primary);">👋🏽 Hello, I'm</h1>
+    <h2 style="font-size:4rem; margin:0; color:var(--accent); line-height:1.1;">Charles MURENZI</h2>
+    <p style="font-size:1.25rem; line-height:1.6; margin-top:15px; color:var(--muted);">
+      A Software Engineer passionate about developing software solutions, managing IT projects, and continuously learning new technologies.
+    </p>
+
+    <div class="cta" style="margin-top:40px; display:flex; gap:15px; flex-wrap:wrap;">
+      <a class="btn" href="#contact" style="padding:12px 25px; font-weight:bold; border-radius:8px; background:var(--accent); color:#fff; text-decoration:none; transition:0.3s ease; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+        <i class="fas fa-paper-plane"></i> Get in Touch
+      </a>
+      
+    </div>
+  </div>
+
+  <!-- Right Profile Card -->
+  <aside class="card" style="flex:1; min-width:280px; max-width:400px; background:var(--card-bg); border-radius:15px; padding:25px; box-shadow:0 8px 25px rgba(0,0,0,0.08); text-align:center;">
+    <img class="profile-pic" src="Profile3.jpg" alt="Profile photo of MURENZI Charles" style="width:200px; height:200px; object-fit:cover; border-radius:50%; border:4px solid var(--accent);">
+
+    <div style="margin-top:20px; text-align:left; color:var(--text-primary);">
+      <strong style="display:block; font-size:1.1rem; margin-bottom:12px; color:var(--accent);">Quick Info</strong>
+      <div class="icon-text" style="margin-bottom:8px; color:var(--muted);"><i class="fas fa-phone"></i> +250788806184</div>
+      <div class="icon-text" style="margin-bottom:8px; color:var(--muted);"><i class="fas fa-envelope"></i> murenzicharles50@gmail.com</div>
+      <div class="icon-text" style="margin-bottom:12px; color:var(--muted);"><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+        <a class="btn ghost" href="mailto:murenzicharles50@gmail.com" style="flex:1; min-width:120px; padding:10px 15px; border-radius:8px; border:2px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:bold; transition:0.3s ease;"> 
+          <i class="fas fa-envelope"></i> Email
+        </a>
+        <a class="btn ghost" href="cv.pdf" style="flex:1; min-width:120px; padding:10px 15px; border-radius:8px; border:2px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:bold; transition:0.3s ease;"> 
+          <i class="fas fa-file-pdf"></i> Resume
+        </a>
+        <a class="btn ghost" href="https://github.com/MCpassward" target="_blank" style="flex:1; min-width:120px; padding:10px 15px; border-radius:8px; border:2px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:bold; transition:0.3s ease;"> 
+          <i class="fab fa-github"></i> GitHub
+        </a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/murenzi-charles-4a2213329/" target="_blank" style="flex:1; min-width:120px; padding:10px 15px; border-radius:8px; border:2px solid var(--accent); color:var(--accent); text-decoration:none; font-weight:bold; transition:0.3s ease;"> 
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+      </div>
+    </div>
+  </aside>
+
+</section>
+
+
+
+
+
+
+
+
+
+      <section id="projects" style="padding:40px 20px; max-width:900px; margin:0 auto;">
+  <h2 style="text-align:center; font-size:2rem; margin-bottom:40px; color:var(--accent);">
+    <i class="fas fa-folder-open"></i> Featured Projects
+  </h2>
+
+  <div class="grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:25px;">
+
+    <!-- Project Card 1 -->
+    <div class="project card" style="
+        background:var(--background);
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      " 
+      onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.1)';" 
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.05)';">
+      <h3 style="margin-top:0; color:var(--accent); font-size:1.25rem;">
+        <i class="fas fa-database"></i> Student Skills Management
+      </h3>
+      <p style="color:var(--muted); line-height:1.6; margin:10px 0;">
+        Java Swing MVC project with MySQL backend for managing student skills and requests.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <span style="background:var(--accent); color:#fff; padding:3px 8px; border-radius:6px; font-size:0.85rem;">Java</span>
+        <span style="background:var(--accent); color:#fff; padding:3px 8px; border-radius:6px; font-size:0.85rem;">MySQL</span>
+        <span style="background:var(--accent); color:#fff; padding:3px 8px; border-radius:6px; font-size:0.85rem;">MVC</span>
+      </div>
+    </div>
+
+    <!-- Project Card 2 -->
+    <div class="project card" style="
+        background:var(--background);
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      " 
+      onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.1)';" 
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.05)';">
+      <h3 style="margin-top:0; color:var(--accent); font-size:1.25rem;">
+        <i class="fas fa-laptop-code"></i> Social Media Addiction Analysis
+      </h3>
+      <p style="color:var(--muted); line-height:1.6; margin:10px 0;">
+        Explores how time spent, platform used, and user satisfaction contribute to social media addiction.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <span style="background:var(--accent); color:#fff; padding:3px 8px; border-radius:6px; font-size:0.85rem;">Python</span>
+        <span style="background:var(--accent); color:#fff; padding:3px 8px; border-radius:6px; font-size:0.85rem;">Data Analysis</span>
+        <span style="background:var(--accent); color:#fff; padding:3px 8px; border-radius:6px; font-size:0.85rem;">Visualization</span>
+      </div>
+    </div>
+
+    <!-- Saucy +1 More Projects Card -->
+    <div class="project card" style="
+        background:var(--accent);
+        color:#fff;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-size:1.2rem;
+        border-radius:12px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.05);
+        cursor:pointer;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      "
+      onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.15)';" 
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.05)';">
+      +1 More Projects
+    </div>
+
+  </div>
+</section>
+
+
+<section id="projects" style="padding:50px 20px; max-width:800px; margin:0 auto;">
+  <h2 style="text-align:center; font-size:2rem; margin-bottom:40px; color:var(--accent);">
+    <i class="fas fa-laptop-code"></i> Projects
+  </h2>
+
+  <div class="grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:25px;">
+
+    <!-- GitHub Projects Card -->
+    <article class="project card" style="
+        background:var(--background);
+        padding:25px;
+        border-radius:12px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor:pointer;
+      "
+      onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.1)';" 
+      onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.05)';"
+    >
+      <h3 style="margin-top:0; color:var(--accent); font-size:1.3rem;">
+        <i class="fas fa-code-branch"></i> GitHub Projects
+      </h3>
+
+      <p class="muted" style="line-height:1.6; color:var(--muted); margin:10px 0;">
+        Explore my projects hosted on GitHub. They include software engineering coursework, personal experiments, and practice in Java, Python, web development, and more.
+      </p>
+
+      <p style="margin:15px 0; font-weight:500;">
+        <a class="external" href="https://github.com/MCpassward" target="_blank" style="text-decoration:none; color:var(--accent); font-weight:bold; transition:0.3s ease;">
+          <i class="fab fa-github"></i> View GitHub Account
+        </a>
+      </p>
+
+      <!-- Saucy CTA -->
+      <p style="margin-top:20px; font-size:0.95rem; font-style:italic; color:var(--muted);">
+        💡 Want to see more? Check my GitHub for additional cool projects as link provided above!
+      </p>
+    </article>
+
+  </div>
+</section>
+
+
+      <section id="about" style="padding:40px 20px; max-width:800px; margin:0 auto;">
+  <h2 style="text-align:center; font-size:2rem; margin-bottom:20px; color:var(--accent);">
+    <i class="fas fa-user-circle"></i> About
+  </h2>
+
+  <div class="card" style="
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    padding:20px;
+    border-radius:12px;
+    background:var(--background); /* keeps your theme background */
+    box-shadow:0 4px 12px rgba(0,0,0,0.05);
+  ">
+    
+    <!-- Profile Image -->
+    <div style="flex:0 0 100px; display:flex; justify-content:center; align-items:center;">
+      <img src="background.jpg" alt="Profile Picture" 
+        style="width:90px; height:90px; border-radius:50%; object-fit:cover; border:2px solid var(--accent);">
+    </div>
+
+    <!-- About Text -->
+    <div style="flex:1">
+      <p style="margin-top:0; color:var(--muted); font-size:1rem; line-height:1.6;">
+       I am a junior software developer with a solid foundation in front-end and back-end development, skilled in designing, developing, and deploying scalable software solutions. My expertise includes database management with PostgreSQL,MySQL and proficiency in programming languages such as Java, JavaScript, and Python, with hands-on experience in object-oriented programming, API development, and RESTful services.
+I am also equipped with data analysis skills, including data cleaning, exploratory data analysis (EDA), and visualization using tools like Python (pandas, NumPy, matplotlib, seaborn), Power BI, and Excel. My knowledge extends to basic machine learning concepts (classification, regression, clustering) and SQL query optimization, enabling me to extract meaningful insights from data and support data-driven decision-making.
+     </p>
+      <ul style="color:var(--muted); margin-top:12px; list-style:none; padding-left:0;">
+        <li style="margin-bottom:10px;">
+          <i class="fas fa-graduation-cap" style="color:var(--accent); margin-right:8px;"></i>
+          <strong>Education:</strong> Software Engineering Student at AUCA University
+        </li>
+        <li style="margin-bottom:10px;">
+          <i class="fab fa-github" style="color:var(--accent); margin-right:8px;"></i>
+          <a class="external" href="https://github.com/MCpassward" target="_blank" 
+             style="text-decoration:none; color:var(--accent); font-weight:500;">
+            github.com/MCpassward
+          </a>
+        </li>
+        <li>
+          <i class="fab fa-linkedin" style="color:var(--accent); margin-right:8px;"></i>
+          <a class="external" href="https://www.linkedin.com/in/murenzi-charles-4a2213329/" target="_blank" 
+             style="text-decoration:none; color:var(--accent); font-weight:500;">
+            linkedin.com/in/murenzi-charles
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+<section id="skills" style="padding:20px;">
+  <h2 style="text-align:center; font-size:2rem; margin-bottom:20px;">
+    <i class="fas fa-tools"></i> Skills
+  </h2>
+
+  <div style="max-width:700px; margin:0 auto;">
+
+    <!-- Desktop Development -->
+    <h3 style="margin-top:20px; font-size:1.5rem; color:#0077b6;">
+      <i class="fas fa-desktop"></i> Desktop Development
+    </h3>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fab fa-java"></i> Java (OOP, Swing, JDBC, MVC, Event-Driven)</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:85%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>85%</span>
+    </div>
+
+    <!-- Web Development -->
+    <h3 style="margin-top:20px; font-size:1.5rem; color:#e85d04;">
+      <i class="fas fa-globe"></i> Web Development
+    </h3>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fab fa-react"></i> React</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:75%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>75%</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fab fa-node-js"></i> Node.js & Express</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:70%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>70%</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fab fa-js"></i> JavaScript</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:65%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>65%</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fab fa-html5"></i> HTML/CSS</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:90%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>90%</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fab fa-php"></i> PHP</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:60%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>60%</span>
+    </div>
+
+    <!-- Database Systems -->
+    <h3 style="margin-top:20px; font-size:1.5rem; color:#2a9d8f;">
+      <i class="fas fa-database"></i> Database Systems
+    </h3>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fas fa-database"></i> MySQL</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:80%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>80%</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fas fa-database"></i> Oracle & PL/SQL</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:70%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>70%</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fas fa-project-diagram"></i> Database Design & Stored Procedures</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:75%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>75%</span>
+    </div>
+
+    <!-- Data Analytics -->
+    <h3 style="margin-top:20px; font-size:1.5rem; color:#7209b7;">
+      <i class="fas fa-chart-bar"></i> Data Analytics
+    </h3>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fab fa-python"></i> Python (Pandas, NumPy, Scikit-learn)</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:80%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>80%</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fas fa-chart-pie"></i> Power BI & Data Visualization</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:75%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>75%</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fas fa-brain"></i> Machine Learning & Predictive Modeling</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:70%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>70%</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <span><i class="fas fa-search"></i> Data Mining & Feature Engineering</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:65%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>65%</span>
+    </div>
+
+    <!-- Design Tools -->
+    <h3 style="margin-top:20px; font-size:1.5rem; color:var(--accent);">
+      <i class="fab fa-figma"></i> Design Tools
+    </h3>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span><i class="fab fa-figma"></i> Figma (UI/UX)</span>
+      <div style="flex:1; height:8px; background:#ddd; border-radius:4px; margin:0 10px;">
+        <div style="width:70%; height:100%; background:var(--accent); border-radius:4px;"></div>
+      </div>
+      <span>70%</span>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+      <section id="contact">
+        <h2><i class="fas fa-paper-plane"></i> Contact</h2>
+        <div class="grid">
+          <div class="card">
+            <h3><i class="fas fa-handshake"></i> Get in touch</h3>
+            <div class="icon-text"><i class="fas fa-envelope"></i> <a href="mailto:murenzicharles50@gmail.com">murenzicharles50@gmail.com</a></div>
+            <div class="icon-text"><i class="fas fa-phone"></i> +250788806184</div>
+            <div class="icon-text"><i class="fab fa-github"></i> <a href="https://github.com/MCpassward" target="_blank">GitHub</a></div>
+            <div class="icon-text"><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/murenzi-charles-4a2213329/" target="_blank">LinkedIn</a></div>
+          </div>
+
+          <form class="card" onsubmit="handleContact(event)">
+            <label class="sr-only" for="name">Name</label>
+            <input id="name" placeholder="Your name" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin-bottom:8px">
+            <label class="sr-only" for="email">Email</label>
+            <input id="email" type="email" placeholder="Your email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin-bottom:8px">
+            <label class="sr-only" for="message">Message</label>
+            <textarea id="message" placeholder="Message" rows="4" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);margin-bottom:8px"></textarea>
+            <button class="btn" type="submit"><i class="fas fa-paper-plane"></i> Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="resume">
+        <h2><i class="fas fa-file-pdf"></i> Resume</h2>
+        <div class="card">
+          <p style="color:var(--muted);margin:0">Download my resume in PDF format.</p>
+          <p style="margin-top:12px"><a class="btn" href="cv.pdf"><i class="fas fa-download"></i> Download Resume</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> MURENZI Charles — Strive For Success </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        alert('Please fill all fields');
+        return;
+      }
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent(message + '\n\nFrom: ' + name + ' (' + email + ')');
+      window.location.href = 'mailto:murenzicharles50@gmail.com?subject=' + subject + '&body=' + body;
+    }
+
+    // Theme toggle logic
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      document.body.classList.add('light');
+      themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    }
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      const isLight = document.body.classList.contains('light');
+      themeToggle.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
